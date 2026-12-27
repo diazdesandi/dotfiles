@@ -7,6 +7,10 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "git": {
+    "date_format": "locale"
+  },
+  "proxy": "",
   "agent_servers": {
     "codex-acp": {
       "type": "registry"
@@ -54,8 +58,8 @@
       "function": false,
     },
   },
-  "buffer_font_size": 24.0,
-  "buffer_font_weight": 450.0,
+  "buffer_font_size": 20.0,
+  "buffer_font_weight": 400.0,
   "buffer_font_family": "Cartograph CF",
   "buffer_font_features": {
     "calt": 1,
@@ -90,7 +94,7 @@
   },
   "icon_theme": {
     "mode": "light",
-    "light": "Symbols Icon Theme",
+    "light": "Colored Zed Icons Theme Dark",
     "dark": "Symbols Icon Theme",
   },
   "base_keymap": "VSCode",
@@ -107,9 +111,9 @@
     "coloring": "indent_aware",
   },
   "theme": {
-    "mode": "light",
+    "mode": "dark",
     "light": "Min Light (Solid)",
-    "dark": "Anysphere Theme",
+    "dark": "Min Dark (Blurred)",
   },
   "theme_overrides": {
     "One Dark": {

@@ -2,8 +2,8 @@
 # Environment Variables
 # ============================================================================
 
-# ~/.local/bin: claude · ~/.bun/bin: bun global installs (ng, pi)
-export PATH="$HOME/.local/bin:$HOME/.bun/bin:$PATH"
+# ~/.local/bin: claude · ~/.bun/bin: bun global installs (ng, pi) · ~/go/bin: go install (air)
+export PATH="$HOME/.local/bin:$HOME/.bun/bin:$HOME/go/bin:$PATH"
 
 # ============================================================================
 # Tool Initializations

@@ -17,13 +17,14 @@ LINKS=(
   "zsh/hushlogin|$HOME/.hushlogin"
   "starship/starship.toml|$HOME/.config/starship.toml"
   "ghostty/config|$APP_SUPPORT/com.mitchellh.ghostty/config"
+  "rex/init.lua|$HOME/.config/rex/init.lua"
   "mamba/condarc|$HOME/.condarc"
   "git/gitconfig|$HOME/.gitconfig"
   "git/ignore|$HOME/.config/git/ignore"
   "git/hooks|$HOME/.config/git/hooks"
   "zed/settings.json|$HOME/.config/zed/settings.json"
-  "nvim|$HOME/.config/nvim"
   "vscode/settings.json|$APP_SUPPORT/Code/User/settings.json"
+  "agents/AGENTS.md|$HOME/.pi/agent/AGENTS.md"
 )
 
 check=false
@@ -46,9 +47,10 @@ for entry in "${LINKS[@]}"; do
   fi
 
   if [[ -e "$dest" || -L "$dest" ]]; then
-    mkdir -p "$BACKUP"
-    mv "$dest" "$BACKUP/$(basename "$dest")"
-    echo "backup  $dest -> $BACKUP/"
+    saved="$BACKUP/${dest#"$HOME"/}"
+    mkdir -p "$(dirname "$saved")"
+    mv "$dest" "$saved"
+    echo "backup  $dest -> $saved"
   fi
   mkdir -p "$(dirname "$dest")"
   ln -s "$src" "$dest"
