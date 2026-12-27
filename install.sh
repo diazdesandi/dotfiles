@@ -25,6 +25,9 @@ LINKS=(
   "zed/settings.json|$HOME/.config/zed/settings.json"
   "vscode/settings.json|$APP_SUPPORT/Code/User/settings.json"
   "agents/AGENTS.md|$HOME/.pi/agent/AGENTS.md"
+  "agents/AGENTS.md|$HOME/.codex/AGENTS.md"
+  "agents/AGENTS.md|$HOME/.config/opencode/AGENTS.md"
+  "agents/AGENTS.md|$HOME/.copilot/copilot-instructions.md"
 )
 
 check=false
