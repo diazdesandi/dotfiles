@@ -25,6 +25,7 @@ Anything already at a target path is moved to `~/.local/state/dotfiles-backup/<t
 | `git/gitconfig`, `git/ignore`, `git/hooks/` | `~/.gitconfig`, `~/.config/git/ignore`, `~/.config/git/hooks/` |
 | `zed/settings.json` | `~/.config/zed/settings.json` |
 | `vscode/settings.json` | `~/Library/Application Support/Code/User/settings.json` |
+| `agents/AGENTS.md` | `~/.pi/agent/AGENTS.md` |
 
 `vscode/extensions.txt` is a list, not a link. Refresh it with `code --list-extensions > vscode/extensions.txt` and reinstall with `xargs -L 1 code --install-extension < vscode/extensions.txt`.
 

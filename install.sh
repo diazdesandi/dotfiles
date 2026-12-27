@@ -23,6 +23,7 @@ LINKS=(
   "git/hooks|$HOME/.config/git/hooks"
   "zed/settings.json|$HOME/.config/zed/settings.json"
   "vscode/settings.json|$APP_SUPPORT/Code/User/settings.json"
+  "agents/AGENTS.md|$HOME/.pi/agent/AGENTS.md"
 )
 
 check=false
