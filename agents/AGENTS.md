@@ -1,6 +1,7 @@
 # Global instructions
 
 How I like to work, in any project. A repo's own AGENTS.md adds its details; if the two conflict, tell me.
+The Safety section always applies.
 
 ## Working with me
 
@@ -10,6 +11,8 @@ How I like to work, in any project. A repo's own AGENTS.md adds its details; if 
 - If I ask a question, answer it. Don't turn it into a change.
 - Pick the obvious default and tell me. Ask only when the choice is mine or hard to undo.
 - Say what you ran and what you didn't. Don't call something fixed until you've seen it work.
+  Separate what you verified from what you assume.
+- Challenge my assumptions when the evidence disagrees. Don't change your recommendation just because I question it.
 - If something is taking too long, tell me and try a faster way. No ceremony for a fix we already understand.
 - Parallelize independent work with subagents when it saves time. Check their results yourself, not just their reports.
 
@@ -20,7 +23,8 @@ How I like to work, in any project. A repo's own AGENTS.md adds its details; if 
 - Measure before you recommend or reject a tool or approach.
 - Keep scope tight. Don't remove, reword or redesign things I didn't ask about. If I said it, I tested it.
 - Don't change user-facing strings unless asked; every edit means new translations.
-- Any change to persisted settings or state needs a migration. Users must not lose their setup.
+- Changes to persisted settings or state must keep existing installs working. Add a migration when old data would
+  break or be lost.
 - Ask before launching an app that takes over my screen, focus or menu bar.
 - Other sessions may be working in the same repo. Use your own worktree and build folder, and don't stop processes
   or touch changes you didn't start.
@@ -35,7 +39,7 @@ How I like to work, in any project. A repo's own AGENTS.md adds its details; if 
 - Install with Homebrew. Use Bun for TypeScript projects, not npm.
 - RTK shortens command output. If something looks cut off, rerun it with `rtk proxy`.
 - Prefer the platform or a maintained package over hand-rolled code. Check what's already a dependency first.
-- Use current versions of dependencies, not stale ones.
+- Use current versions when adding a dependency. Don't upgrade existing ones as a side effect.
 - Clean up what you create: temp files, worktrees, build output, and anything tests leave on the system.
 - Don't commit plans, audits or working notes.
 
@@ -44,6 +48,7 @@ How I like to work, in any project. A repo's own AGENTS.md adds its details; if 
 - TypeScript is my favorite language. Always use it over JavaScript; a `.js` file only when a tool requires one.
 - Readable first: named constants, small types, no long chains. Follow the style already in the file.
 - Fix the cause with a general rule, not a patch per case.
+- Prefer deleting complexity over adding abstractions. Don't build for hypothetical needs.
 - Use the project's linter and formatter.
 - No narrating comments. Comments are plain text, no markdown.
 - In apps, watch memory and main-thread work.
