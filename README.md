@@ -21,6 +21,7 @@ Anything already at a target path is moved to `~/.local/state/dotfiles-backup/<t
 | `zsh/zshrc`, `zsh/zprofile`, `zsh/hushlogin` | `~/.zshrc`, `~/.zprofile`, `~/.hushlogin` |
 | `starship/starship.toml` | `~/.config/starship.toml` |
 | `ghostty/config` | `~/Library/Application Support/com.mitchellh.ghostty/config` |
+| `rex/init.lua` | `~/.config/rex/init.lua` |
 | `mamba/condarc` | `~/.condarc` |
 | `git/gitconfig`, `git/ignore`, `git/hooks/` | `~/.gitconfig`, `~/.config/git/ignore`, `~/.config/git/hooks/` |
 | `zed/settings.json` | `~/.config/zed/settings.json` |

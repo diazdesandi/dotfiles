@@ -17,6 +17,7 @@ LINKS=(
   "zsh/hushlogin|$HOME/.hushlogin"
   "starship/starship.toml|$HOME/.config/starship.toml"
   "ghostty/config|$APP_SUPPORT/com.mitchellh.ghostty/config"
+  "rex/init.lua|$HOME/.config/rex/init.lua"
   "mamba/condarc|$HOME/.condarc"
   "git/gitconfig|$HOME/.gitconfig"
   "git/ignore|$HOME/.config/git/ignore"
