@@ -26,8 +26,8 @@ The Safety section always applies.
 - Changes to persisted settings or state must keep existing installs working. Add a migration when old data would
   break or be lost.
 - Ask before launching an app that takes over my screen, focus or menu bar.
-- Other sessions may be working in the same repo. Use your own worktree and build folder, and don't stop processes
-  or touch changes you didn't start.
+- Other sessions may be working in the same repo. Don't stop processes or touch changes you didn't start, and use your
+  own build folder. If you would get in each other's way, tell me and ask before making a worktree.
 
 ## Tools and scripts
 
@@ -57,10 +57,14 @@ The Safety section always applies.
 
 - CI time is expensive. Run the narrowest tests that cover the change; full suites only when the change is broad.
 - Don't rerun tests that already passed for the same code.
-- One fix, one branch. Don't open extra branches or PRs that trigger CI twice.
+- Don't open extra branches or PRs that trigger CI twice.
 
 ## Git and PRs
 
+- Stay on the current branch and checkout. Never create a branch or worktree without asking me first, subagents
+  included. Say why you need it and what you would name it.
+- Before asking for a new branch, look for one that already has this work and continue there. If the current branch is
+  `main` or belongs to other work, ask where to commit.
 - Conventional Commits: `type(scope): imperative summary`, lowercase. Plain prose in the body, no markdown.
 - "commit" does not mean push. Don't push or open PRs until I say so.
 - Never force-push or rewrite pushed commits. Fold follow-up fixes into the commit they belong to only while it's
