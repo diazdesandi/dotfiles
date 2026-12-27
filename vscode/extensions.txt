@@ -8,17 +8,20 @@ biomejs.biome
 brandonkirbyson.vscode-animations
 coderabbit.coderabbit-vscode
 davidanson.vscode-markdownlint
+dhanwanthparameswar.dhanwanths-cursor-themes
 eamodio.gitlens
 esbenp.prettier-vscode
 github.vscode-github-actions
 github.vscode-pull-request-github
 golang.go
+graphify-labs.graphify-mcp
+leonardssh.vscord
 llvm-vs-code-extensions.lldb-dap
 miguelsolorio.fluent-icons
 miguelsolorio.symbols
 ms-azuretools.vscode-containers
-ms-vscode.vscode-typescript-next
 naumovs.color-highlight
+oxc.oxc-vscode
 pulumi.pulumi-lsp-client
 pulumi.pulumi-vscode-copilot
 pulumi.pulumi-vscode-tools
@@ -29,4 +32,4 @@ swiftlang.swift-vscode
 tomhall.human-theme
 usernamehw.errorlens
 wayou.vscode-todo-highlight
-yasinkarateke.cupertino-studio
+yoavbls.pretty-ts-errors

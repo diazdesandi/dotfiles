@@ -24,13 +24,10 @@ Anything already at a target path is moved to `~/.local/state/dotfiles-backup/<t
 | `mamba/condarc` | `~/.condarc` |
 | `git/gitconfig`, `git/ignore`, `git/hooks/` | `~/.gitconfig`, `~/.config/git/ignore`, `~/.config/git/hooks/` |
 | `zed/settings.json` | `~/.config/zed/settings.json` |
-| `nvim/` | `~/.config/nvim/` (LazyVim) |
 | `vscode/settings.json` | `~/Library/Application Support/Code/User/settings.json` |
 
 `vscode/extensions.txt` is a list, not a link. Refresh it with `code --list-extensions > vscode/extensions.txt` and reinstall with `xargs -L 1 code --install-extension < vscode/extensions.txt`.
 
 ## Tools the configs expect
 
-Homebrew: `starship fzf zoxide zsh-autosuggestions zsh-syntax-highlighting git-delta micromamba neovim lazygit gh`. Python comes from a micromamba env named `py314`.
-
-`archive/` holds old JavaScript config files that aren't part of the setup.
+Homebrew: `starship fzf zoxide zsh-autosuggestions zsh-syntax-highlighting git-delta micromamba yazi gh`. Python comes from a micromamba env named `py314`.

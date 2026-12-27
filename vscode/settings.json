@@ -1,7 +1,6 @@
 {
 	"telemetry.telemetryLevel": "off",
 	"editor.fontSize": 16,
-	"editor.fontFamily": "'Monolisa Medium'",
 	"editor.fontLigatures": "'calt', 'ss02','ss03', 'zero', 'onum','ss10','ss12','ss14','ss15','ss16'",
 	"editor.fontVariations": true,
 	"editor.tokenColorCustomizations": {
@@ -55,9 +54,7 @@
 	"[jsonc]": {
 		"editor.defaultFormatter": "biomejs.biome"
 	},
-	"terminal.integrated.fontFamily": "GeistMono NF",
 	"terminal.integrated.fontSize": 16,
-	"custom-ui-style.font.sansSerif": "'Innovator Grotesk'",
 	"extensions.ignoreRecommendations": true,
 	"git.autofetch": true,
 	"security.workspace.trust.untrustedFiles": "open",
@@ -87,8 +84,7 @@
 	"docker.extension.enableComposeLanguageServer": false,
 	"editor.renderLineHighlight": "gutter",
 	"animations.Enabled": true,
-	"editor.formatOnSaveMode": "file",
-	"editor.formatOnSave": true, // Add a subtle pulse
+	"editor.formatOnSaveMode": "file", // Add a subtle pulse
 	"files.associations": {
 		"*.vue": "vue"
 	},
@@ -289,16 +285,6 @@
 	"security.promptForLocalFileProtocolHandling": false,
 	"sonarlint.connectedMode.connections.sonarcloud": [
 		{
-			"organizationKey": "diazdesandi",
-			"connectionId": "diazdesandi",
-			"region": "EU"
-		},
-		{
-			"organizationKey": "stonerl",
-			"connectionId": "stonerl",
-			"region": "EU"
-		},
-		{
 			"organizationKey": "thaw-app",
 			"connectionId": "Thaw Org",
 			"region": "EU"
@@ -322,7 +308,6 @@
 	"workbench.productIconTheme": "fluent-icons",
 	"workbench.browser.showInTitleBar": false,
 	"workbench.iconTheme": "symbols",
-	"workbench.colorTheme": "Cupertino Midnight",
 	"[yaml]": {
 		"editor.defaultFormatter": "esbenp.prettier-vscode"
 	},
@@ -346,5 +331,8 @@
 	"swift.disableSwiftlyInstallPrompt": true,
 	"chat.titleBar.openInAgentsWindow.enabled": false,
 	"git.alwaysSignOff": true,
-	"git.enableCommitSigning": true
+	"git.enableCommitSigning": true,
+	"chat.pluginLocations": {
+		"/Users/rene/.cache/plugins/.install-staging/23653fe2f9be096c7cb50e76a88257f46b414e54/vscode/repo": true
+	},
 }
