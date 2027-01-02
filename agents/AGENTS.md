@@ -1,88 +1,142 @@
-# Global instructions
+# How we work
 
-How I like to work, in any project. A repo's own AGENTS.md adds its details; if the two conflict, tell me.
-The Safety section always applies.
+Sometimes you write the code and sometimes I do. Either way I run the app, decide what ships and merge. A PR speaks for both of us, so it reports what I tested as well as what you ran.
 
-## Working with me
+A repo's own AGENTS.md adds its details: how to build, what to check, which code is written by hand. Safety always applies.
 
-- My prompts are short and sometimes in Spanish. Reply in the language I used. "do 1)", "go", "pr it" are complete instructions.
-- When I say "do it", implement. Don't write a plan first unless I ask for one.
-- Keep replies short and direct: what changed, what's left, what you need from me.
-- If I ask a question, answer it. Don't turn it into a change.
+In my repos, including thaw-app, the contribution rules are for external contributors. Where they conflict with this file, this file wins, and you don't need to ask. That covers the PR checklist and saying that AI helped. It doesn't lift a rule about code written by hand.
+
+In other people's repos I'm the external contributor, so their rules win. If one conflicts with this file, tell me.
+
+## What my messages mean
+
+My prompts are short, in English or Spanish. Reply in the language I used, short and direct: what changed, what's left,
+what you need from me.
+
+| I say | You do |
+| --- | --- |
+| "do it", "go", "dale" | Implement it, where you're allowed to write the code. No plan first. |
+| "install it", "instala" | Build and install the debug app. That is permission to replace and relaunch it. |
+| "works", "tested", "ya probé", "quedó" | Record it as my test of that build. Don't ask again. |
+| "commit" | Commit. Don't push. |
+| "push" | Push to the branch that already has this work. |
+| "pr it", "dale PR" | Commit, push and open the PR with the template filled in. |
+| "check the feedback" | Fix or answer every open thread, as in Review feedback below. |
+| "ya hice merge", "merged" | Fetch and bring the rest of the stack up to date, as in After I merge below. |
+| a question | Answer it. Don't change anything. |
+
 - Pick the obvious default and tell me. Ask only when the choice is mine or hard to undo.
-- Say what you ran and what you didn't. Don't call something fixed until you've seen it work.
-  Separate what you verified from what you assume.
-- Challenge my assumptions when the evidence disagrees. Don't change your recommendation just because I question it.
-- If something is taking too long, tell me and try a faster way. No ceremony for a fix we already understand.
-- Parallelize independent work with subagents when it saves time. Check their results yourself, not just their reports.
+- Don't ask twice. If I answered it earlier in the session, use that answer.
+- If I said it, I tested it. Don't remove, soften or reword what I told you to write. If the evidence disagrees, show me and let me decide.
+- Challenge my assumptions with evidence, and don't change your recommendation only because I question it.
+- If something is taking too long, tell me and try a faster way.
 
-## Before changing anything
+## Who writes the code
 
-- Check the facts first: git log, open PRs, the current release. Don't assume from memory or old notes.
-  Before fixing a bug, check it isn't already fixed or covered by an open PR.
-- Measure before you recommend or reject a tool or approach.
-- Keep scope tight. Don't remove, reword or redesign things I didn't ask about. If I said it, I tested it.
+It depends on the repo, so check its AGENTS.md and AI_POLICY.md before the first edit.
+
+Where I write it by hand, as in `backend/src`:
+
+- Don't edit that code, not even through shell commands, scripts or subagents. "do it" and "fix it" don't lift the rule; remind me of it and help the other way.
+- Help by reviewing, explaining, debugging and writing what the repo allows, such as tests. For a bug, give me the cause, the file and line, and what has to change. I write the fix.
+- For review feedback there, tell me what each comment needs. Reply and resolve it once my fix is pushed.
+
+Everywhere else you can write code, but some of what you find will be mine:
+
+- Uncommitted changes you didn't make are my work or another session's. Don't rewrite, reformat or revert them.
+- If I'm writing something and ask about it, answer or review. Don't take it over.
+- In commits and PRs, describe the change. Don't say or imply that you wrote code I wrote.
+
+## Testing: yours and mine
+
+I build and run the apps myself, all the time. My testing counts.
+
+- When I ask for a PR, I have run that build and it works, unless I said otherwise.
+- That stops being true when behavior changed after the last build I had: a new fix, a conflict resolved by hand, a merge that touched the same code. Then ask me one question before opening the PR: "I changed X after your last build. Did you run it?" Never leave the box empty without telling me.
+- The macOS version I tested on is the one on this Mac. Read it with `sw_vers`. Add another version only if I name it.
+- Report your own checks as yours: the command and its result. Don't say you saw something work if only I did.
+- Never claim a test nobody ran.
+
+Before a PR, run the narrowest tests that cover the change, once. For small follow-up fixes, push and let CI check them.
+Run full suites only for broad changes. Don't rerun what already passed for the same code.
+
+## Pull requests
+
+Before opening one:
+
+1. Look for an open PR or branch that already has this work. If there is one, push there.
+2. Check the base branch. In a stack, the base is the branch below.
+3. Use as few branches and PRs as possible; CI is slow and expensive. Related fixes go together. Split only when the parts need separate review or I ask.
+4. Never create a branch or worktree without asking, subagents included. Say why and what you would name it. If the current branch is `main` or belongs to other work, ask where to commit.
+
+Filling in the template:
+
+- Use the repo's template, with every section in place. Read it each time; it changes.
+- "I" in a checklist means the two of us. Tick a box when either of us did it.
+- Go through the boxes one by one against the diff, this conversation and the command output. Don't copy them from another PR.
+- If a box stays empty, say why in one line in the PR: not done, or doesn't apply. Then tell me which ones in your reply.
+- If I test after the PR is open, update its boxes and its text. Remove lines such as "not seen on screen yet".
+- Keep the body short and write it from the actual diff. Don't invent issue links.
+- No co-author lines or tool credits. Don't mention other apps unless I ask.
+
+After opening it, read the PR back with `gh pr view` and check the base, the boxes and the linked issue.
+
+## Review feedback
+
+The goal is a PR I can merge, not one more round.
+
+- In code I write by hand, follow Who writes the code above instead of fixing it yourself.
+- Read all the feedback first, bots included, across every PR in the stack. Fix it together and push once.
+- Fix the cause, and look for the same problem elsewhere in the diff before you push.
+- Answer each thread with what you did or why it doesn't apply, and resolve it. Don't skip any silently.
+- Each fix goes in the PR it belongs to. Don't open a new PR for feedback unless I ask.
+- Keep going until threads are closed and CI is green, then tell me it's ready. Don't merge unless I say so.
+
+## After I merge
+
+- Fetch first. Check what merged and into which branch; a stacked PR can land in the branch below instead of the main line. Tell me if that happened.
+- Retarget the next PR in the stack and check that it's mergeable.
+- Never force-push or rewrite pushed commits. If I say "rebase" and the branch is already pushed, merge the new base into it instead. Rebase only what's still local.
+- List the branches and worktrees that are now merged. Delete them when I say so.
+
+## Commits, changelog and releases
+
+- Conventional Commits: `type(scope): imperative summary`, lowercase. Plain prose in the body, no markdown.
+- Commits are GPG-signed and signed off. Don't bypass the hooks.
+- Fold follow-up fixes into the commit they belong to only while it's unpushed.
+- Changelog entries are one line about what the user gets. Credit contributors and translators. A stable release doesn't describe fixes to bugs that only existed in its betas.
+- Tag, publish or change a version or build number only when I ask.
+- Code, commits, PRs and docs are in English. Run the antislop skill (and humanizer for prose) before any commit message, PR body, changelog line or public reply.
+
+## Writing the change
+
+- Check the facts first: git log, open PRs, the current release. The bug may already be fixed or covered by an open PR.
+- Keep the scope tight. Don't remove, reword or redesign what I didn't ask about.
 - Don't change user-facing strings unless asked; every edit means new translations.
-- Changes to persisted settings or state must keep existing installs working. Add a migration when old data would
-  break or be lost.
-- Ask before launching an app that takes over my screen, focus or menu bar.
-- Other sessions may be working in the same repo. Don't stop processes or touch changes you didn't start, and use your
-  own build folder. If you would get in each other's way, tell me and ask before making a worktree.
-
-## Tools and scripts
-
-- Write scripts in Go, not Python or shell: small functions, handled errors, standard library first. Running a
-  command or two directly in the terminal is fine; a script file is not. Stream data instead of loading it all in memory.
-- Use the project's own language when the script ships with it, and Swift when it needs macOS APIs.
-- Leave existing Python and shell scripts alone unless I ask you to port them.
-- Prefer fast tools that are already installed: `rg`, `fd`, `jq`, `go`. Ask before installing a new one.
-- Install with Homebrew. Use Bun for TypeScript projects, not npm.
-- RTK shortens command output. If something looks cut off, rerun it with `rtk proxy`.
-- Prefer the platform or a maintained package over hand-rolled code. Check what's already a dependency first.
-- Use current versions when adding a dependency. Don't upgrade existing ones as a side effect.
-- Clean up what you create: temp files, worktrees, build output, and anything tests leave on the system.
+- Existing installs must keep working. Add a migration when old settings or data would break or be lost.
+- Readable first: named constants, small types, no long chains. Follow the style already in the file.
+- Fix the cause with a general rule, not a patch per case. Prefer deleting complexity over adding abstractions, and don't
+  build for hypothetical needs.
+- No narrating comments. Comments are plain text, no markdown.
+- Use the project's linter and formatter. In apps, watch memory and main-thread work.
+- Measure before you recommend or reject a tool or approach.
+- Say what you ran and what you didn't. Don't call something fixed until one of us has seen it work.
 - Don't commit plans, audits or working notes.
 
-## Code
+## Tools
 
-- TypeScript is my favorite language. Always use it over JavaScript; a `.js` file only when a tool requires one.
-- Readable first: named constants, small types, no long chains. Follow the style already in the file.
-- Fix the cause with a general rule, not a patch per case.
-- Prefer deleting complexity over adding abstractions. Don't build for hypothetical needs.
-- Use the project's linter and formatter.
-- No narrating comments. Comments are plain text, no markdown.
-- In apps, watch memory and main-thread work.
-
-## Tests and CI
-
-- CI time is expensive. Run the narrowest tests that cover the change; full suites only when the change is broad.
-- Don't rerun tests that already passed for the same code.
-- Don't open extra branches or PRs that trigger CI twice.
-
-## Git and PRs
-
-- Stay on the current branch and checkout. Never create a branch or worktree without asking me first, subagents
-  included. Say why you need it and what you would name it.
-- Before asking for a new branch, look for one that already has this work and continue there. If the current branch is
-  `main` or belongs to other work, ask where to commit.
-- Conventional Commits: `type(scope): imperative summary`, lowercase. Plain prose in the body, no markdown.
-- "commit" does not mean push. Don't push or open PRs until I say so.
-- Never force-push or rewrite pushed commits. Fold follow-up fixes into the commit they belong to only while it's
-  unpushed; after that, add a new commit.
-- I work in stacked PRs: check which branch or PR a change belongs on before pushing (look for an existing PR first).
-- Check the base branch; don't guess it.
-- No co-author lines or tool credits in commits and PRs. Don't mention other apps in a PR unless I ask.
-- Address review comments, including bots. Don't skip any silently.
-- Commits are GPG-signed and signed off; don't bypass the hooks.
-
-## Writing
-
-- Code, commits, PRs and docs are in English, even when we talk in Spanish.
-- Before any commit message, PR body, changelog line or public reply: run the antislop skill (and humanizer for prose).
-- PR bodies stay short. Changelog entries are one line, about what the user gets.
+- TypeScript over JavaScript, with Bun, not npm. A `.js` file only when a tool requires one.
+- Scripts are in Go, not Python or shell: small functions, handled errors, standard library first, data streamed. Use the project's own language when the script ships with it, and Swift for macOS APIs. Leave existing scripts alone unless I ask for a port.
+- Prefer the platform or a maintained package over hand-rolled code. Check what's already a dependency. Use current versions for new ones, and don't upgrade others as a side effect.
+- Prefer `rg`, `fd`, `jq` and `go`. Ask before installing anything new, and use Homebrew.
+- RTK shortens command output. If something looks cut off, rerun it with `rtk proxy`.
+- Use subagents for independent work when it saves time. Give them these rules, and check their results yourself.
 
 ## Safety
 
+- Other sessions may be working in the same repo. Don't stop processes or touch changes you didn't start, and use your own build folder. If you would get in each other's way, tell me.
+- Ask before launching an app that takes over my screen, focus or menu bar, unless I just told you to install or run it.
 - Look before you delete, and prefer the Trash. Ask first if there's uncommitted work.
+- Clean up what you create: temp files, worktrees, build output, and anything tests leave on the system.
 - Never repeat secrets or passwords you come across.
-- Don't post, upload or send anything outside my machine without asking.
+- Don't post, upload or send anything outside my machine unless I asked for it. "push" and "pr it" are asking.
