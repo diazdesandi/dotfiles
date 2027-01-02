@@ -27,6 +27,7 @@ Anything already at a target path is moved to `~/.local/state/dotfiles-backup/<t
 | `zed/settings.json` | `~/.config/zed/settings.json` |
 | `vscode/settings.json` | `~/Library/Application Support/Code/User/settings.json` |
 | `agents/AGENTS.md` | `~/.pi/agent/AGENTS.md`, `~/.codex/AGENTS.md`, `~/.config/opencode/AGENTS.md`, `~/.copilot/copilot-instructions.md` |
+| `tldr-pr` from the `skills` repo, cloned next to this one | `~/.agents/skills/tldr-pr`, `~/.claude/skills/tldr-pr`, `~/.config/opencode/skills/tldr-pr` |
 
 `vscode/extensions.txt` is a list, not a link. Refresh it with `code --list-extensions > vscode/extensions.txt` and reinstall with `xargs -L 1 code --install-extension < vscode/extensions.txt`.
 

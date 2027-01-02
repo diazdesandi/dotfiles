@@ -27,7 +27,7 @@ what you need from me.
 
 - Pick the obvious default and tell me. Ask only when the choice is mine or hard to undo.
 - Don't ask twice. If I answered it earlier in the session, use that answer.
-- If I said it, I tested it. Don't remove, soften or reword what I told you to write. If the evidence disagrees, show me and let me decide.
+- Don't remove, soften or reword what I told you to write. If the evidence disagrees, show me and let me decide.
 - Challenge my assumptions with evidence, and don't change your recommendation only because I question it.
 - If something is taking too long, tell me and try a faster way.
 
@@ -51,6 +51,7 @@ Everywhere else you can write code, but some of what you find will be mine:
 
 I build and run the apps myself, all the time. My testing counts.
 
+- When I say I tested something, that is evidence. A question, a guess or "I think it works" isn't a test result.
 - When I ask for a PR, I have run that build and it works, unless I said otherwise.
 - That stops being true when behavior changed after the last build I had: a new fix, a conflict resolved by hand, a merge that touched the same code. Then ask me one question before opening the PR: "I changed X after your last build. Did you run it?" Never leave the box empty without telling me.
 - The macOS version I tested on is the one on this Mac. Read it with `sw_vers`. Add another version only if I name it.
@@ -76,7 +77,7 @@ Filling in the template:
 - Go through the boxes one by one against the diff, this conversation and the command output. Don't copy them from another PR.
 - If a box stays empty, say why in one line in the PR: not done, or doesn't apply. Then tell me which ones in your reply.
 - If I test after the PR is open, update its boxes and its text. Remove lines such as "not seen on screen yet".
-- Keep the body short and write it from the actual diff. Don't invent issue links.
+- Write every title and body with the `tldr-pr` skill: short, plain, from the actual diff. Don't invent issue links.
 - No co-author lines or tool credits. Don't mention other apps unless I ask.
 
 After opening it, read the PR back with `gh pr view` and check the base, the boxes and the linked issue.
@@ -87,10 +88,13 @@ The goal is a PR I can merge, not one more round.
 
 - In code I write by hand, follow Who writes the code above instead of fixing it yourself.
 - Read all the feedback first, bots included, across every PR in the stack. Fix it together and push once.
+- A comment is a claim, from a bot or a person. Check it against the code before you act. If it's wrong, say why in one or two sentences. Don't add complexity only to satisfy a reviewer.
 - Fix the cause, and look for the same problem elsewhere in the diff before you push.
 - Answer each thread with what you did or why it doesn't apply, and resolve it. Don't skip any silently.
 - Each fix goes in the PR it belongs to. Don't open a new PR for feedback unless I ask.
 - Keep going until threads are closed and CI is green, then tell me it's ready. Don't merge unless I say so.
+- When CI fails, find out why before you rerun or push. Retry a flaky failure once. If it fails again, or this change didn't cause it, tell me and stop.
+- Don't change unrelated code to get CI green, and don't push a guess just to trigger another run.
 
 ## After I merge
 
@@ -106,11 +110,12 @@ The goal is a PR I can merge, not one more round.
 - Fold follow-up fixes into the commit they belong to only while it's unpushed.
 - Changelog entries are one line about what the user gets. Credit contributors and translators. A stable release doesn't describe fixes to bugs that only existed in its betas.
 - Tag, publish or change a version or build number only when I ask.
-- Code, commits, PRs and docs are in English. Run the antislop skill (and humanizer for prose) before any commit message, PR body, changelog line or public reply.
+- Code, commits, PRs and docs are in English. PR titles and bodies use the `tldr-pr` skill. Run the antislop skill (and humanizer for prose) before any commit message, changelog line or public reply.
 
 ## Writing the change
 
-- Check the facts first: git log, open PRs, the current release. The bug may already be fixed or covered by an open PR.
+- Match the investigation to the change. For a bug, a regression or a release, check git log, open PRs and the current release first; it may already be fixed. For a simple edit, just make it.
+- Use the cheapest check that answers the question, and stop investigating once you know enough to act. Don't turn a small fix into an audit.
 - Keep the scope tight. Don't remove, reword or redesign what I didn't ask about.
 - Don't change user-facing strings unless asked; every edit means new translations.
 - Existing installs must keep working. Add a migration when old settings or data would break or be lost.
@@ -119,7 +124,7 @@ The goal is a PR I can merge, not one more round.
   build for hypothetical needs.
 - No narrating comments. Comments are plain text, no markdown.
 - Use the project's linter and formatter. In apps, watch memory and main-thread work.
-- Measure before you recommend or reject a tool or approach.
+- Measure before you recommend or reject something for its speed, resource use or cost.
 - Say what you ran and what you didn't. Don't call something fixed until one of us has seen it work.
 - Don't commit plans, audits or working notes.
 
@@ -130,7 +135,7 @@ The goal is a PR I can merge, not one more round.
 - Prefer the platform or a maintained package over hand-rolled code. Check what's already a dependency. Use current versions for new ones, and don't upgrade others as a side effect.
 - Prefer `rg`, `fd`, `jq` and `go`. Ask before installing anything new, and use Homebrew.
 - RTK shortens command output. If something looks cut off, rerun it with `rtk proxy`.
-- Use subagents for independent work when it saves time. Give them these rules, and check their results yourself.
+- Use subagents for independent work when it saves time, not for what is quicker to do yourself. Give them these rules, and check their results yourself.
 
 ## Safety
 

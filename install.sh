@@ -10,7 +10,10 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_SUPPORT="$HOME/Library/Application Support"
 BACKUP="$HOME/.local/state/dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 
-# repo path -> live path
+# The skills repo, cloned next to this one.
+SKILLS="$(dirname "$ROOT")/skills/skills"
+
+# repo path, or an absolute path -> live path
 LINKS=(
   "zsh/zshrc|$HOME/.zshrc"
   "zsh/zprofile|$HOME/.zprofile"
@@ -28,6 +31,9 @@ LINKS=(
   "agents/AGENTS.md|$HOME/.codex/AGENTS.md"
   "agents/AGENTS.md|$HOME/.config/opencode/AGENTS.md"
   "agents/AGENTS.md|$HOME/.copilot/copilot-instructions.md"
+  "$SKILLS/tldr-pr|$HOME/.agents/skills/tldr-pr"
+  "$SKILLS/tldr-pr|$HOME/.claude/skills/tldr-pr"
+  "$SKILLS/tldr-pr|$HOME/.config/opencode/skills/tldr-pr"
 )
 
 check=false
@@ -35,8 +41,15 @@ check=false
 problems=0
 
 for entry in "${LINKS[@]}"; do
-  src="$ROOT/${entry%%|*}"
+  src="${entry%%|*}"
+  [[ "$src" == /* ]] || src="$ROOT/$src"
   dest="${entry#*|}"
+
+  if [[ ! -e "$src" ]]; then
+    echo "NOSRC   $src does not exist"
+    problems=$((problems + 1))
+    continue
+  fi
 
   if [[ -L "$dest" && "$(readlink "$dest")" == "$src" ]]; then
     $check && echo "ok      $dest"
